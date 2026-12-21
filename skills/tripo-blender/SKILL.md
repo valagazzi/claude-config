@@ -1,15 +1,15 @@
 ---
 name: tripo-blender
-description: Make a game character from a Tripo (AI 3D) model and Blender - concept image prompt, Tripo settings, checking the delivered mesh, rigging, skin weights, animation and export to the game engine, with the mistakes already made written down. Use whenever the user mentions Tripo, a 3D character model, a concept image for a character, rigging, skin weights, a skeleton, Blender scripts, animating a character, attack or idle animations, FBX export, or sends a new model or texture to check, even if they only ask a quick question such as "should I segment it?" or "which texture should I export?".
+description: Make a game character from Tripo (AI 3D) models and Blender - Tripo settings, checking the delivered pieces, joining them without losing detail, rigging, skin weights, animation and export to the game engine, with the mistakes already made written down. Use whenever the user mentions Tripo, a 3D character model, a concept image for a character, rigging, skin weights, a skeleton, Blender scripts, animating a character, attack or idle animations, FBX export, or sends a new model or texture to check, even if they only ask a quick question such as "should I segment it?" or "which texture should I export?".
 ---
 
 # Tripo and Blender characters
 
-The user designs a character as an image, generates the whole textured model in Tripo, and hands it over. Claude checks it, rigs it, animates it and exports it to the game, all with Blender Python scripts run without the Blender window. This skill is the memory of that work: what to ask for, what to do in which order, and what went wrong before.
+The user designs a character as images, one per piece (head, body, tail, each piece of clothing), generates each piece as a textured model in Tripo, and hands them over. Claude checks them, joins them, rigs the figure, animates it and exports it to the game, all with Blender Python scripts run without the Blender window. The design itself and the image prompts are the `character-design` skill: read it first when a character is new. This skill is the memory of that work: what to ask for, what to do in which order, and what went wrong before.
 
 Who does what:
-- **The user:** concept image (they want ready-to-paste prompts in English), Tripo generation and texturing, the final say on how it looks.
-- **Claude:** the prompt, checking the model, skeleton, weights, animations, export, and review pictures.
+- **The user:** the images (they want ready-to-paste prompts in English), Tripo generation and texturing, the final say on how it looks.
+- **Claude:** the prompts, checking the pieces, joining them, skeleton, weights, animations, export, and review pictures.
 
 ## The route
 
@@ -17,9 +17,10 @@ Do the steps in order. Read the reference file for a step before starting it: ea
 
 | Step | What happens | Read first |
 |---|---|---|
-| 1. Concept image | Write the prompt; check the image before it goes to Tripo | `references/concept-and-tripo.md` |
-| 2. Tripo | The user generates and textures; answer their questions on settings | `references/concept-and-tripo.md` |
-| 3. Check the model | Import, stand it, number its loose pieces, measure | `references/rigging.md` |
+| 1. Design and piece images | Write the prompts; check each image before it goes to Tripo | the `character-design` skill, then `references/concept-and-tripo.md` |
+| 2. Tripo | The user generates and textures each piece; answer their questions on settings | `references/concept-and-tripo.md` |
+| 3. Join the pieces | Choose the best version of each, place them, hide the joins, prove no detail was lost | `references/assembly.md` |
+| 3b. Check the figure | Import, stand it, number its loose pieces, measure | `references/rigging.md` |
 | 4. Rig | Skeleton with the standard bone names, weights by rules, saved rest pose | `references/rigging.md` |
 | 5. Animate | Moves written as controls, baked, contacts measured | `references/animation.md` |
 | 6. Export | FBX, mask, cleaned texture, outline and blink data | `references/export.md` |
@@ -31,7 +32,7 @@ The working example of every step is the dragon in `Desktop/Dev/anime-fighter/ch
 
 **Measure before deciding or claiming.** Joint places, arm length, where a fist lands, how far a tail is curled: read them from the mesh with a script and print them. Every number that was typed by eye in the dragon had to be redone. The same goes for reporting: say "the fist lands 2 cm short" from a printed position, not "the punch connects" from a small picture.
 
-**Change the skeleton and the scripts, not the delivered mesh.** A model that arrives in an A-pose, with its mouth open or its palms down is fine: save the skeleton posed the way the moves expect and let the animation code take that pose as rest. Re-posing or re-sculpting the mesh loses Tripo's surface and has to be redone for every new delivery. The one exception so far is a tail modelled curled: that is straightened in the mesh by script.
+**Change the skeleton and the scripts, not the delivered surface.** A model that arrives in an A-pose, with its mouth open or its palms down is fine: save the skeleton posed the way the moves expect and let the animation code take that pose as rest. Re-posing or re-sculpting the mesh loses Tripo's surface and has to be redone for every new delivery. The one exception so far is a tail modelled curled: that is straightened in the mesh by script.
 
 **Keep bone names and move names the same for every character.** The moves and the game code are written against those names, so a new character with the same names works in the game without touching the game.
 
