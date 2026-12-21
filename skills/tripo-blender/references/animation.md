@@ -48,6 +48,14 @@ These follow the body by springs, frame after frame.
 - Fist code written for one rest pose (palms forward, thumbs up) is wrong for a model with palms down. This is one more reason for the saved rest pose.
 - Fused fingers from Tripo cannot make a clean fist: say so, and ask for spread fingers in the next image.
 
+## Held poses and attacks in the air
+
+- **A clip whose last frame the game holds** (a crouch, a falling pose) must run until the followers are at rest, about 40 frames after the last key. Cut short, it freezes the tail in the middle of its whip for as long as the pose is held.
+- **A strike that is held** (an attack in the air stays out for all its hit frames) needs a key that pins every control at the end of the hold. Each control moves from its own previous key, so without it the chest and hips start drifting to the next pose the frame after the strike.
+- **Aim an attack from the air at the height the rules first let it touch from**, not at an average height. Pressed early it connects the moment the opponent comes into reach, which is the highest point allowed: aimed for a lower jumper, the fist passes over the head on exactly the most common hit.
+- **The tail's lift is per bone and adds up.** Sum it along the tail (and add the hips' lean) before choosing a value: 12 degrees a bone on eight bones stands the tail straight up.
+- **A low pose is checked by a number too:** print the top of the head in the crouch and compare it with the height the high attacks pass at.
+
 ## Checking
 
 - While tuning: print numbers, and render small side strips of a few frames (`41_moves.py` has a strip mode) only when a pose must be seen.
