@@ -19,6 +19,8 @@ The common cause: treating the delivered surface as raw material. It is the fini
 
 **Never on a visible surface:** smoothing, relaxing, remeshing, decimating, shrink-wrapping, sculpt brushes, or rebuilding by hand. They are allowed only on surface that ends up hidden.
 
+**Keep every piece unassembled, for skins.** Characters will have skins, and the first design is only the base skin (user, 21 December 2026). After joining, nothing that went into the character is deleted: each approved piece keeps its picture or pictures, its Tripo delivery exactly as it arrived (FBX and texture, in its own folder), and its place as a separate object in the working file. The joined character is a new file made by script from those pieces, so a skin can swap one piece (other trousers, another head, new gauntlets) and be rebuilt without touching the rest. The rule against keeping failed assets covers rejected tries only, never an approved piece.
+
 **Hide the skin under clothing, per outfit.** Skin under clothing pokes through as soon as the character moves. Keep the whole body in the working file and record, for each clothing piece, which skin it covers (with a margin under the piece's edge); at export, leave out the skin covered by the pieces that outfit wears. A body that is cut once for one outfit cannot wear another.
 
 **Keep the texture layout.** Each piece comes with its own texture. Anything that changes the mesh's faces on a visible area (remesh, decimate, a new unwrap) loses it. Cutting away hidden faces is safe.

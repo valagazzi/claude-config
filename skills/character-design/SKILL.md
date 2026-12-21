@@ -9,11 +9,11 @@ The user's rules for every character of the game, given on 20 December 2026 afte
 
 ## The three rules
 
-**1. Every character is designed in pieces.** Head, body, tail and each piece of clothing get their own image and their own 3D model. Claude joins them in Blender. A whole dressed character generated in one go fused the clothes to the body and blurred the small things; separate pieces also make skins and outfit changes possible later.
+**1. Every character is designed in pieces.** Head, body, tail and each piece of clothing get their own image and their own 3D model. Claude joins them in Blender. A whole dressed character generated in one go fused the clothes to the body and blurred the small things; separate pieces also make skins and outfit changes possible later. Skins are planned: a character's first design is its base skin, so every approved piece (pictures and 3D model) is kept as it is after the character is joined.
 
 **2. Characters must be appealing.** The player should want to pick this character, look at it and learn who it is: an interesting design with a clear personality. This is not about sex appeal. It is the main selling point of the game, so the design gets real effort before any 3D is made.
 
-**3. Simple anime, sometimes cartoonish, never complex.** A design that the tools can build cleanly beats a rich one that arrives smeared. Say "strong" with the silhouette (wide shoulders, big forearms, narrow waist), not with twelve drawn muscles. Detail that the generator cannot hold is left out now; the graphics can be redone when the tools improve.
+**3. Simple anime, sometimes cartoonish, never complex.** A design that the tools can build cleanly beats a rich one that arrives smeared. Simple is about the outfit and the surface (few pieces, flat colours, no fine texture), not about the body: muscles are drawn. An earlier version of this rule asked for muscles "suggested by the silhouette"; the first image came out looking like a child, and the user removed it (21 December 2026). Detail that the generator cannot hold is left out now; the graphics can be redone when the tools improve.
 
 Rule 3 serves rules 1 and 2: simple pieces join without visible seams, and a clean simple design reads as more attractive than a detailed one with defects.
 
@@ -28,14 +28,16 @@ Decide these in writing before the first prompt, and show them to the user in a 
 - **The face carries the charm.** Large clear eyes, readable brows, one expression that fits the sentence. Spend the detail budget here; keep the rest plain.
 - **One signature detail, not ten.** A single memorable thing (a broken horn, a gold ring on the tail) is remembered. Ten small ornaments are noise and arrive smeared.
 - **Contrast of big and small.** Big plain areas next to one small area of detail. Even detail everywhere reads as texture, not as design.
+- **An age, said in words.** The user wants adults unless they say otherwise. Write the age and the proportions into the prompt ("adult, about thirty, about eight heads tall, small head for the body, narrow eyes"). "Young", big eyes, a short muzzle, a large head and smooth undrawn muscles together gave a child.
+- **Its own look.** Before sending a prompt, ask which famous character the list of features adds up to, and change the ones that do. Spiky flame-shaped hair, a waist sash, loose martial arts trousers, wristbands and a bare chest in "simple clean anime, slightly cartoonish" came back looking like a Dragon Ball character. Do not name the series in the prompt (that pulls towards it); change the features and ask for "his own look, not resembling any existing character".
 
 When the user sends an image, judge it against this list and say plainly what weakens it. For a design that matters, start one fresh critic agent with the image and the question "would a player pick this character, and what makes it look amateur or generic?" At most two rounds.
 
 ## The simple look
 
 - Flat colour areas with one clear painted shadow tone per material. No fine scales, leather grain, engravings, thin straps, buckles or thin trims.
-- Anatomy as large simple forms: chest, shoulders, forearms and calves as clear volumes, with at most a few soft shadow shapes. No drawn abdominals, veins or tendons.
-- Proportions pushed a little: larger head, hands and feet than a real body, clear taper from shoulders to waist.
+- Anatomy drawn: clearly defined muscles (chest, abdominals, shoulders, arms, legs) in clean lines and two shadow tones. No veins, tendons or skin texture.
+- Adult proportions: about eight heads tall, clear taper from shoulders to waist, hands and feet a little large so strikes read. A larger head reads as a child.
 - Clothing as few, large, fitted pieces, each with one thick border at most. Long skirts, loose sleeves and hanging cloth panels caused most of the defects in the first dragon (they cut through the legs in kicks); use them only when the character is nothing without them, and then as one piece that can get its own bones.
 
 ## The pieces
@@ -73,16 +75,31 @@ The user wants prompts in English, ready to paste. Under each prompt, one line n
 Master design:
 
 ```
-Character design for a 2.5D anime fighting game: <who it is, one line with the personality>. Full body, front view.
+Character design for a 2.5D anime fighting game: <who it is, one line with the age and the personality>. Full body, everything in the frame.
 
-Character: <head and face with the expression>, <body as simple forms>, <hands and feet>, <tail or other features>.
+Character: <age and proportions>, <head and face with the expression>, <build with clearly defined muscles>, <hands and feet>, <tail or other features>.
 
 Outfit, minimal, <the three colours and the accent>: <each piece in one short sentence>. No straps, no buckles, no thin trims, no engravings, no small ornaments.
 
-Pose: standing straight and symmetrical, arms held away from the body, hands open with five clearly separated fingers spread, feet shoulder-width apart, looking at the viewer.
-
-Style: simple clean anime, slightly cartoonish, bold readable shapes, large flat colour areas with one soft cel shadow tone, muscles suggested by the silhouette and not drawn in detail, even neutral lighting, no cast shadow on the ground, plain light grey background, no text, one figure only.
+Style: modern anime fighting game character art with a mature, sharp look: adult proportions, clean confident line work, flat colours with cel shading in two shadow tones, clear readable shapes with no fine texture. His own look, not resembling any existing anime, manga or game character. Even neutral lighting, no cast shadow on the ground, plain light grey background, no text, one figure only.
 ```
+
+What the image generator took literally in the dragon's first images (21 December 2026):
+
+- A comparison is drawn, not understood: "markings like the stripes of a tiger" gave a tiger. Describe markings by count, length and where each one runs.
+- A black band of marking around the neck came back as a collar. A join on bare skin gets no band; join plain colour to plain colour.
+- Slit pupils, a grin full of sharp teeth and heavy brows gave a villain. For a likeable character ask for round pupils, relaxed brows and a closed smile, and say "not a villain".
+- Knee plates over trousers read as modern knee pads, not as medieval armour.
+- The friendly face overshot: "a hero the crowd cheers for", open eyes and a warm smile gave a child or a very good guy. For a confident adult ask for a neutral face: medium eyes slightly narrowed, a level brow that is not frowning, a faint smirk, and "neither a villain nor cute".
+- "A chain wound around the forearm" was drawn over a gauntlet that reached the elbow. Say where each piece of armour ends, that the skin next to it is bare, and that skin shows between the turns.
+- A new angle of a creature falls back to the creature's usual anatomy: the side view of the humanoid dragon's head came on a long curved dragon neck with a row of spines, twice, although the prompt said "short thick neck, as on the character". Describe the shape itself ("a short straight vertical column like a bodybuilder's neck, shorter than half the head, the head does not lean forward"), say "a humanoid who stands upright like a man", and list the only spikes the piece may have.
+- When the tool keeps getting wrong a part that will be cut away or hidden anyway, stop prompting and trim the picture. Four tries could not give the head's side view a humanoid neck; the head piece only needs a short stub under the jaw, because the body piece brings the neck, so both head pictures were whitened below the same row with a small script. Ask first which part of a piece the 3D model really needs.
+- The user wants the draconic detail on the head (scales, spines, frills): do not ask the tool to strip detail from a picture the user likes in order to match a plainer view.
+- A bare chest gets nipples unless the prompt says "no nipples". Do not write "smooth chest" or "the belly stays plain white": that erased the abdominal muscles. When asking for something to go, name what stays drawn.
+- Rings of constant width around arms, legs and tail read as stripes or tape, and three on a tail was too many for the user. Markings that taper to a point at both ends read as skin; at most one kind of ring.
+- Once an image is close, change it with an edit (the image attached, "keep everything else exactly as it is") before regenerating from text, which rolls every good part again. One change per edit, each from the last good image: four changes in one edit lost the muscles and, in one result, the gauntlets, and left the face as it was.
+
+The master carries no pose and no angles: the user lets Tripo make those (21 December 2026). The piece images still say their pose, because body and clothes must match.
 
 Piece (an edit of the master, with only the master attached):
 
@@ -90,7 +107,7 @@ Piece (an edit of the master, with only the master attached):
 From the attached character design, draw only <the piece>, in exactly the same design, colours and style. <What it must show: pose, what is open or spread, where it is cut off>. Remove everything else: <the list>. Front view, straight on, the <piece> large and centred, even neutral lighting, plain light grey background, no text.
 ```
 
-For clothing add: "shown empty, as if worn by an invisible body, keeping its worn shape". For a part cut from the body (head, tail) say where it ends and that the cut is a clean flat end.
+For clothing add: "shown empty, as if worn by an invisible body, keeping its worn shape". For a part taken from the body (head, tail) say where it stops, as "stops at a straight line", and add "do not draw the inside: no cross-section". The words "clean flat cut" were drawn as a slice of meat. Word a piece as an edit that keeps what is drawn ("keep the head exactly as it is drawn, erase everything else, then show it larger"), name the view ("straight from the front at eye level, face looking at the viewer"), and describe the body part as it is on this character ("short thick neck, as on the character"): asked to "draw only the head and the whole neck" with several views attached, the tool drew a new head in three-quarter view on a long dragon neck. Attach one view for a front picture. Tool (user, 21 December 2026): for these piece edits Grok followed the keep-and-erase prompt, while Nano Banana returned the whole character with the same prompt.
 
 ## Checking an image before it goes to 3D
 

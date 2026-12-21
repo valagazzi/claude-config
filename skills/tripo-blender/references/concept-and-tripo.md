@@ -41,6 +41,8 @@ Image tools:
 - Midjourney changes the design from image to image: fine for a first idea, not for views that must agree. For views that must agree, the recommendation was Nano Banana Pro in Tripo's own image tool; it has not been compared side by side here.
 - If several views are used (front, side, back), every view must agree. A view with an extra arm, a fist in one view and an open hand in another, or a different tail in the back view made Tripo invent duplicate parts. Put the views on grey at one scale with the feet on one line.
 
+Checked on the red dragon's head (21 December 2026): two pictures, front and side, trimmed at the same height just below the chin, with the mouth drawn open and the tongue visible, gave a head that matched both, with a real mouth cavity, separate teeth and a finished back, although no back picture was given. A mouth drawn open is what makes the cavity exist.
+
 ## Tripo settings
 
 | Option | Decision | Why |
@@ -50,10 +52,10 @@ Image tools:
 | Segmentation | Skip | A model already arrives as loose shells (74 on the whole dragon), which is what the rig scripts use. Segmenting cuts the skin at the joints and texturing the segments gave seams |
 | Texture | Each piece textured whole, unsegmented, 4K | 8K added pixels, not detail, and is not available for every character |
 | Lighting in the texture | Export with the shading painted in | Compared in the game: the flat texture loses the muscles and the torso becomes a blank slab under the cel shader. Keep the flat one in the project folder, unused |
-| Polygons | About 50,000 triangles for the whole character, shared out by size (the first split: head 7,000 quads, body 12,000, tail and each large piece of clothing 3,000) | Enough detail; the game engine turns quads into triangles anyway |
+| Polygons | Quality decides, not a budget: ask for each piece at the highest count and at one or two lower ones, and keep the one that looks best close up | The user, 21 December 2026: at most two characters are on screen, so the game can afford it. The red dragon's head at 26,000 quads (about 50,000 triangles) was kept. Versions at different counts are separate generations with different shapes (teeth, muzzle, mouth opening), not reductions of one model, so compare them as different sculpts. The first dragon used about 50,000 triangles in all (head 7,000 quads, body 12,000) |
 | Fill parts, retopology | Skip | Nothing needed them, and they soften detail |
 | Smart UV | Skip | It rebuilds the texture layout, which is not needed when Tripo textures the model itself |
-| Agentic Canvas | Worth one try for cutting the master design into piece pictures; not for fitting | In the tutorial named in `assembly.md` it cut one character picture into a body and ten clean gear pictures, "the best we ever had", in a part of the video Tripo paid for. It could not put clothes on the body: asked to fix the fit, it cut away the skin. Earlier independent tests called it unreliable. Not tried here |
+| Agentic Canvas | Not for cutting the design into piece pictures, and not for fitting | In the tutorial named in `assembly.md` it cut one character picture into a body and ten clean gear pictures, "the best we ever had", in a part of the video Tripo paid for. It could not put clothes on the body: asked to fix the fit, it cut away the skin. Earlier independent tests called it unreliable. Tried on the red dragon (21 December 2026, the "character extraction" skill with four views and a prompt asking for eleven separate pictures): it returned one 1024-pixel sheet with every piece small, and changed the design (head rounder with the horns taken off as a separate piece and no neck, a bald head left on the body, hands cut off as their own piece, fingers left in the gauntlet, no back views). The user judged it low quality. Use one image edit per piece instead |
 | Tripo's rig and animations | Not used | The game needs its own bone names plus tail, cloth, jaw and finger bones, and moves that land on measured targets. Tripo's rig was never tested here |
 | Export | FBX with the texture | GLB arrives triangulated |
 
