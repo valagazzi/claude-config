@@ -2,6 +2,14 @@
 
 My global Claude Code instructions and skills.
 
+## Skills
+
+- `cerrar-tarea`: close a task and prepare the move to a new conversation.
+- `tripo-blender`: game characters from a Tripo model: concept prompt, Tripo settings, rigging, animation and export in Blender, with the lessons learned.
+- `unity-game`: game design and Unity driven from the command line: structure, hit feel, characters, UI, tests and builds, with the lessons learned.
+
+Both character and game skills tell Claude to add new lessons to their `references/` files as they are learned.
+
 ## Set up a Windows laptop
 
 Run in PowerShell. If `~/.claude/CLAUDE.md` or `~/.claude/skills` already exist, move their contents here first.
