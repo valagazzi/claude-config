@@ -19,6 +19,10 @@ The numbers here are the fighting game's. For another game, take the way of deci
   - Heavy punch: the answer to a jump.
   - Heavy kick: knocks down, and is punishable when blocked (-11).
 - Blocking only on the ground and only by holding block. Walking back does not block.
+- Attacks land high, mid, low or from above. A standing block stops all but low; a crouching block stops all but attacks from above; high attacks pass over a crouching fighter. Each button gives one attack standing, one crouching and one in the air, each with its own job (uppercut: strongest answer to a jump, very punishable; sweep: the low knockdown; jump kick: far and knocks down; jump punch: weak, but landed late it leaves time for a follow-up).
+- A fighter held in a block must still be able to switch between standing and crouching. Otherwise a blocked jump attack followed by a low attack cannot be blocked at all.
+- An attack from the air must not reach a crouching fighter on the way up: give the crouch a lower target and check it with a test, or a jump from close range is an attack from above that nobody can react to.
+- When a rule adds a correction for one case (a lower target for attacks from the air), write the test for the plain case too: the first version made every ground attack miss a crouching fighter.
 - A press up to 6 frames early is remembered, so inputs do not feel dropped.
 - A hit in the air always knocks down. A knockdown lasts 70 frames and cannot be hit.
 - Bodies keep 1.0 m between their middles. At 0.8 m two fighters read as a clinch. When that distance changed, every reach changed by the same amount so all margins stayed.
@@ -27,14 +31,16 @@ The numbers here are the fighting game's. For another game, take the way of deci
 
 All of these together; removing any one makes hits feel soft.
 - **Hit stop:** both fighters freeze for 8 to 14 frames by weight.
-- **The receiver** trembles during the freeze (a small offset that alternates and fades) and flashes white for about 0.06 s.
+- **Nothing but the camera moves during the freeze.** The two fighters hold the exact picture of the blow. A tremble of the receiver (5 cm, alternating) pulled the jaw off the fist every other frame, and a white flash hid his face on the frames that matter: both were removed once the blows landed to the millimetre. The user wants hits that look real and damaging, with no cartoon effects.
 - **The first frame of the reaction is the full blow,** because the freeze holds on it.
-- **A reaction per kind of hit:** head snap, body lifted, leg taken, folded and knocked down.
+- **A reaction per blow,** not per strength: head snapped back by the jab, thrown up by the heavy punch, driven down by a punch from the air, the lead leg taken by the low kick; and a different fall for each blow that throws (kicked in the belly, lifted by the chin, swept, kicked out of the air, hit while jumping), plus a crumple when a light blow ends the round. The face is part of each one: pain on the blow, the eyes shut and the jaw loose when he is out.
 - **Camera shake** by weight, with a setting to turn it off.
-- **A spark** at the place on the body that was hit. Keep it small: a large burst hid the faces on heavy hits.
+- **No burst drawn on the hit.** A spark at the point of contact was tried, small and large, and the user asked to take it out: it read as an explosion over the characters. With good animation, the freeze, the camera shake and the sound carry the hit. Add one only if asked.
 - **Sound:** a swing three frames before the attack becomes active, a hit sound per kind, a hurt layer on heavy hits, a thud on the frame the body lands. Generated placeholder sounds are fine for a proof of concept.
 - **The attacker** has a short wind-up, follows through the target and recovers slowly.
-- **The fist lands on the target:** each attack is animated for the nearest and the furthest opponent and mixed by the real distance.
+- **The fist lands on the target,** on the surface and not near it: each attack is animated for the nearest and the furthest opponent and mixed by the real distance, with the corrections measured in the animation step (the `tripo-blender` skill, `references/animation.md`, "Landing a blow exactly" and "Blows the rules stop or delay").
+- **The thud of a fall comes on the frame that fall's back meets the floor,** which differs per knockdown: record it per fall when the hit lands, not as one constant.
+- **Reach numbers are part of the picture.** A reach the limb cannot honestly make is a hit drawn as a miss. When an attack's reach was cut to what the kick reaches (and said so to whoever owns the rules), the blow could land.
 
 ## Menus and settings
 

@@ -118,6 +118,12 @@ For clothing add: "shown empty, as if worn by an invisible body, keeping its wor
 - Simple enough: any thin or tiny thing that survived is asked out.
 - Body and clothing pieces stand in the same pose, so the clothes will fit.
 - Every join has its cover in the design.
+- Pieces of one material have one tone. Measure it, do not judge by eye: the median grey of the red dragon's shin guard was 0.31 against 0.19 for its gauntlet, from the same concept. A gamma curve on the picture fixes it without moving white or the outlines.
+- Front and back of one piece have the same outline and height. A back made on its own does not match (the shin guard's back came as a flat-topped tube without the front's knee point), so it is drawn from the approved front.
+- A glove, boot or sleeve is drawn for the body it goes on. The red dragon's glove came with fingers closed like a fist while the body has open hands: the fingers would come through closed iron.
+- The pictures of a piece show every side that will be seen. The dragon's first gauntlet was cut from a view with the arm at his side, so only the back of the hand was drawn, and then asked for without fingers: Tripo left the palm open and his hand showed through it. A glove gets a palm picture and a knuckle picture, hand open and flat, and is a complete glove with its own fingers; the body's hand under it is hidden.
+- Armour that wraps a limb is drawn on the real body, not on the master. Once the body model exists, render that limb (front, side, back) and have the piece drawn over the render: the master's shins were longer and thinner than the Tripo body's, and the greave drawn from the master could not be worn (its hollow 0.16 to 0.31 of its height, his leg 0.24 to 0.40).
+- The picture is as sharp as the others. A piece cut out of the concept by hand is small and blurry, and carries bits of what was next to it; it is redrawn from the cut.
 
 ## Writing down what is learned
 

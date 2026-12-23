@@ -1,6 +1,6 @@
 # Checking the model and rigging it
 
-Example scripts (dragon): `46_new_model.py` (check, stand, number the pieces, straighten the tail) and `47_new_rig.py` (skeleton, weights, saved rest pose).
+Example (red dragon, in the game's repo): `Art/Dragon/scripts/rig.py` and its six modules (`body_rig`, `hand_rig`, `face_rig`, `tail_rig`, `wing_rig`, `skirt_rig`), each with a check script and a hand-over note in `Art/Dragon/handover`. The sections on one whole Tripo model (loose pieces, a curled tail, a rest pose the moves do not expect) come from the first dragon, whose scripts were deleted with it.
 
 ## Running Blender
 
@@ -42,6 +42,8 @@ Straighten it in the mesh, once, by script:
 ## Weights
 
 Blender's automatic weights are the start, never the result.
+
+- The upper arm's turn about its own length belongs at the shoulder end. Spread evenly down the whole upper arm (10 % to 90 % of its length) it wrings the biceps like a cloth as soon as a guard or a crouch turns the arm by 60 degrees, and on a thick painted arm that reads as a broken model. Let the twist bones take it up over the first 40 % and keep the biceps rigid on the bone. Before blaming the mesh for a twisted muscle, measure the rest mesh's cross-sections and render one plain bend with no twist: the dragon's arm was sound.
 
 - They fail at the model's real size: scale the model by 10, apply, parent with automatic weights, scale back. Run them on the skin piece alone.
 - Then overrule them with plain rules, because the automatic result is wrong in the same places every time:

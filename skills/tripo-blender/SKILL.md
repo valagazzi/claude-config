@@ -26,7 +26,7 @@ Do the steps in order. Read the reference file for a step before starting it: ea
 | 6. Export | FBX, mask, cleaned texture, outline and blink data | `references/export.md` |
 | 7. Review | Pictures, one critic round, fixes, notes | below |
 
-The working example of every step is the dragon in `Desktop/Dev/anime-fighter/characters/dragon/` (scripts in `5_blender/scripts`, history in `notes.md`). If that folder exists on this machine, copy its scripts for a new character and change the measured numbers; do not start from an empty file. `references/export.md` lists which script does what.
+The working example of every step is the dragon in `Desktop/Dev/fighting_rpg/Art/Dragon/` (its `README.md` gives the build order, scripts in `scripts/`, history in `notes.md`). If that folder exists on this machine, copy its scripts for a new character and change the measured numbers; do not start from an empty file. `references/export.md` lists which script does what.
 
 ## Rules that hold at every step
 
@@ -40,13 +40,15 @@ The working example of every step is the dragon in `Desktop/Dev/anime-fighter/ch
 
 **Check with numbers first, pictures last.** Pictures cost a lot of context. Print positions, angles and counts while working; render few, small pictures only to judge how something looks, at the end of a change. When a picture is needed, use close views of the part in a real pose (fist, face, cloth in a kick): a full-body T-pose hides most defects.
 
-**A limitation is a problem to solve.** The user's bar is excellence. "No blinking" or "the fist does not close" is not a note for the report: find the way (shader-drawn lids, a solver for the thumb). If the cause is the generated mesh itself (fused fingers, blurry texture), say so plainly and say what to change in the next generation.
+**A limitation is a problem to solve.** The user's bar is excellence. "No blinking" or "the fist does not close" is not a note for the report: find the way (shader-drawn lids, a solver for the thumb). The one thing that is not Claude's to solve is a fault of the generated piece itself: see the next rule.
+
+**A fault of a delivered model goes back to the user. Never repair it here.** (User, 23 December 2026: "If it's a problem of the model, never try to fix it yourself. Let me know and I will re-create it.") When something looks wrong, first find out whose it is: measure the delivered mesh at rest, then a plain pose on the rig, then the move. If the cause is the piece (its shape, its proportions against the body, a side that was never modelled such as an open palm, fused fingers, its texture), do not sculpt, stretch, patch or repaint it: tell the user what is wrong with the measured numbers and what the new piece must have, and they make it again in Tripo. That takes them minutes; the repairs took hours and looked worse. Placing a piece (move, turn, one scale) is assembly. Anything more than that is a repair: if a piece cannot be worn without it, say so and give the number, do not hide it in a script.
 
 ## Review
 
 1. Render the move sheets and close-ups from the game engine, not only from Blender: the engine's shader and import change the result.
-2. Start one fresh critic agent. Give it the pictures and, if there is one, the concept image, never your own opinion. Ask: "does this look made by a professional studio, and what gives away that it was not?" Ask it to tag each defect as rig, animation, shader or model.
-3. Fix what is yours to fix, most damaging first. At most two critic rounds per change: the user asked for the loop to end. Write what stays open, and why, in the project notes.
+2. Start one fresh critic agent. Give it the pictures and, if there is one, the concept image, never your own opinion. Describe the costume and the carried pose exactly as modelled (a front panel with bare thighs is not "a skirt", wings carried half open are not "folded"): three reviewers reported the design itself as blockers when the brief used the loose words. Give it stills in the fight pose, not the rest pose, and name what is out of scope (rules of the fight, stage, effects). Ask: "does this look made by a professional studio, and what gives away that it was not?" Ask it to tag each defect as rig, animation, shader or model.
+3. Fix what is yours to fix, most damaging first. At most two critic rounds per change: the user asked for the loop to end. Write what stays open, and why, in the project notes. Defects tagged model go to the user (rule above).
 4. The user finds things in real play that still pictures pass (an arm going through the chest was found that way). Rebuild the game so they can play it, and take their report over the pictures.
 
 ## Writing down what is learned

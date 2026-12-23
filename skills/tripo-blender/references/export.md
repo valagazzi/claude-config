@@ -1,8 +1,19 @@
 # Export to the game
 
-Example script (dragon): `48_new_export.py`. It changes nothing in the .blend: it writes the FBX and textures into the game's character folder. The moves are exported by `41_moves.py ... export`.
+Example (red dragon, in the game's repo): `Art/Dragon/scripts/export.py`, run by `to_game.sh`. It changes nothing in the .blend: it writes the model, the moves and the textures into the game's character folder.
 
-## What the export writes besides the mesh
+## A character built from pieces
+
+- **Leave out the faces flagged as hidden** (skin under armour, ends that stand inside another piece) in memory only; the working file keeps them for the next skin.
+- **One colour texture per piece,** copied as delivered. Pieces that are mirrored share one.
+- **Model and moves in two files:** the mesh on its skeleton once, and the skeleton alone with every move in one long clip. A change to a move then exports in a minute, and the model's import settings are never touched by it.
+- **A text file beside the clip is the contract with the game:** one line per move (name, first frame, length, loops) and then every number the game needs to land the blows (see `animation.md`, "Blows the rules stop or delay"). The game's setup script reads it; nobody types frame numbers into the engine.
+- **Keep bone scale and place curves** when the rig uses them (sliding plates, a squeezed membrane), and say so in the engine's import settings.
+- **Compare bone places in the engine with Blender by number after every export** (a script on each side writes them for a few frames of every move). The dragon's check compares 10,449 bone places and reports the furthest off (0.1 mm).
+
+## What a cel-shaded character with painted eyes needs besides the mesh
+
+(The first dragon. Its scripts were deleted with it; the list is kept for the next character that is shaded this way.)
 
 - **A mask texture** (red = skin, green = cloth, baked from the piece numbers), so a colour skin can repaint skin and cloth and leave armour alone. Colour skins repaint one texture, so armour and gold cannot change per skin.
 - **A cleaned colour texture.** Tripo leaves skin and cloth that lie under another piece dark, and that shows as dirt when a leg comes through the cloth. Repaint those hidden areas to the plain skin or cloth colour, and only where they are dark.
@@ -30,17 +41,16 @@ Simplifying the baked curves is off because every frame is keyed on purpose.
 - Search the export log for errors, then compare a few bone angles in the engine with Blender by number when something looks off. Do not judge it from pictures alone.
 - Look at the model in the engine with its real shader: a head close-up, the blink in four stages, the mouth open and shut, and each colour skin.
 
-## Which script does what (dragon)
+## Which script does what (red dragon, `Art/Dragon/scripts` in the game's repo)
 
 | Script | Purpose |
 |---|---|
-| `46_new_model.py` | Import the Tripo FBX, stand it, number the loose pieces, straighten the tail |
-| `47_new_rig.py` | Skeleton, weights by rules, saved rest pose |
-| `48_new_export.py` | FBX, mask, cleaned texture, normals, outline and blink data |
-| `anim.py` | Controls, inverse kinematics, torso avoidance, spring followers, rest from the saved pose |
-| `41_moves.py` | Every move at 60 fps, near and far, with `export` and `strip` modes |
-| `poses.py`, `28_fist_solver.py` | Test poses, the fist, thumb angles |
-| `42` to `44` | The route for a model with Tripo segmentation as the part guide (replaced by 46 to 48) |
-| `1` to `40` | The model built by hand in Blender (replaced) |
+| `assemble.py`, `assembly_check.py` | Join the delivered pieces into one figure, no skeleton; print the proof numbers |
+| `rig.py` with `body_rig`, `hand_rig`, `face_rig`, `tail_rig`, `wing_rig`, `skirt_rig` | Skeleton and weights, one module per part, each with its own check |
+| `figure.py`, `motion.py`, `follow.py`, `poses.py`, `measure.py` | Pose and measure the figure without Blender: controls, inverse kinematics, followers (tail, wings, cloth) |
+| `moves.py`, `aim.py` | Every move as key poses; the joint solve that puts each striker on its mark near, far and half way |
+| `tables.py` | The numbers the game needs to land blows the rules stop or delay |
+| `motion_check.py`, `strip_render.py` | Parts cutting through each other in sight, per move; a sheet of frames of one move |
+| `bake.py`, `export.py`, `export_check.py`, `to_game.sh` | Bake every move onto the rig, write the game's files, compare with the engine |
 
 Write the run order and every measured number in the character's `notes.md`, with the date and the user's decisions. A chat was lost once; the notes are what survives.

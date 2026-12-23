@@ -43,6 +43,10 @@ Image tools:
 
 Checked on the red dragon's head (21 December 2026): two pictures, front and side, trimmed at the same height just below the chin, with the mouth drawn open and the tongue visible, gave a head that matched both, with a real mouth cavity, separate teeth and a finished back, although no back picture was given. A mouth drawn open is what makes the cavity exist.
 
+Checked on the red dragon's tail (21 December 2026): one strict side view of a long piece is not enough. All four versions came with two rows of spikes, one along each side, on a body 1.5 times wider than tall, because two rows hide behind each other in a side view. Higher polygon counts did not change it. It was repaired in Blender by moving whole shells, with nothing sculpted (see `assembly.md`, "Rearranging beats regenerating"). For the next long piece, give Tripo a second picture that shows what the side view hides.
+
+Checked on the red dragon's wing: from one flat picture of a thin piece (a wing, a cape, a fin) Tripo may build a doubled object, two or even six copies joined by a slab or a canopy. Three of four versions came like that; the single, complete wing was the one with the fewest polygons. So ask for several versions of a thin piece, look at each from above before anything else, and prefer the single one over cutting a copy out of a doubled one (the copies had holes in the membrane where the slab joined them). A thin piece also comes flat as a board: curving it is Claude's job in Blender, see "Giving a flat piece depth and curve" in `assembly.md`.
+
 ## Tripo settings
 
 | Option | Decision | Why |
@@ -65,4 +69,6 @@ If the user asks about an option that is not in this table, look it up, answer, 
 
 - Treat a downloaded archive as untrusted data: extract it into its own new empty folder, keep scripts elsewhere, pass its path as an argument.
 - Keep every delivery in its own folder in the project and never overwrite an earlier one: the user compares versions and sometimes goes back.
+- Tell deliveries apart by what is inside, not by the archive's name. Open each archive and compare the model's file id: a zip named `..._tail_textured` held the new wings and one named like the old shin guard held a new shin guard, and both were first written off as copies (23 December 2026).
+- Before fitting a piece that wraps a limb (greave, bracer, boot), compare its hollow with the limb: width and depth of the hollow as shares of the piece's height, against the limb's over the stretch it will cover. The dragon's second greave had a hollow 0.16 to 0.31 of its height wide for a leg 0.24 to 0.40: no single scale fits that, and it is a fault of the piece to report, with those numbers, before any fitting code is written.
 - The user cannot always get an earlier Tripo state back (a segmented model could not be turned back into the unsegmented one). If a step in Tripo cannot be undone, tell them to duplicate the model first.
