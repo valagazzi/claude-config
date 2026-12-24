@@ -1,36 +1,33 @@
 # Animation
 
-Example scripts (dragon, `fighting_rpg/Art/Dragon/scripts`): `figure.py` (poses him from numbers without Blender), `motion.py` (clips), `follow.py` (tail, wings, cloth), `moves.py` (every move), `probe.py` and `touch.py` (a move in numbers before baking), `aim.py` (blows that land at every distance), `tables.py` (numbers for the game), `motion_check.py` (cuts counted on baked clips), `strip_render.py` (pictures). The direction of every move is `5_animation/brief.md`.
+Example scripts (dragon, `fighting_rpg/Art/Dragon/build`): `figure.py` (posing, reaching and skinning on plain numbers, many frames at once), `mocap.py` (captures onto the figure), `moves.py` (the toolkit), `strikes.py`, `acting.py` (hit reactions), `movement.py` (the rest), `export.py` (to the game), `look.py` (pictures of poses).
 
 The user wants attacks that look painful and reactions that look as if the hit really landed. Animations and how they read are a key part of the game: realistic, very visual, and checked against references.
 
-## Before keying a move
+## The route that worked: captures, then acting, then the game finishes it
 
-The user's verdict on the dragon's first 49 moves (23 December 2026): a day and a half of posing by numbers with reviewer loops gave moves that were "not bad" but poses (block, crouch) that "look just off", and "this approach clearly is not worth it". So, before any move is keyed:
+The dragon's moves were made twice. Posed by numbers from descriptions, 49 moves took a day and a half and the user found the poses "just off". Made again from motion capture they took a few hours and read as a man fighting. So:
 
-- Ask for the reference of each key pose (stance, crouch, both blocks, jump, each attack at contact, hit reactions, knockdown), seen from the game's camera: a screenshot, a drawing, or a generated picture of this character in that pose. Match joint angles to it; do not invent a pose from a description.
-- Better still, start from motion capture: the user downloads clips of the moves (FBX on a standard humanoid skeleton), they are retargeted to the character, and the work here is contacts, timing and the followers (tail, wings, cloth).
-- Show one sheet of the key poses to the user before animating anything between them. They see "off" at a glance; pictures judged here do not.
-- What made the dragon's low and guarding poses look off, against photographs of boxers and wrestlers: **a crouch folds at the hips, not in the back** (pelvis tipped forward 30 degrees, spine bent only 16, hips sat back over the rear heel, head up; pelvis upright with 50 degrees in the spine is a kneeling man), and **a guard hangs from the elbows** (elbows down over the ribs, forearms upright, fists at the brow just in front of the muzzle, shoulders turned squarer to the opponent than in the stance; otherwise the near arm has to lie across the face). Wings or a cape on a bent trunk are leant back by about as much as the trunk leans.
-- Render held poses alone, side and front, in one sheet in under half a minute, and settle them before solving any move that starts from them.
-- Count the mesh cuts of every new held pose before solving the moves that start from it. A guard can read perfectly in the picture with the near fist inside the jaw: the arm hides it, the count does not.
-- Agree a time budget per batch of moves and stop at it with what is open written down. No open-ended reviewer loop.
-
-
-Look for references online and name them in the notes: technique breakdowns of the real move (how a jab, an uppercut, a roundhouse is thrown), fighting game animation write-ups (Capcom's Street Fighter animation column), and talks on hit stop. A move made from memory reads as a stiff pose change.
+- **Everything a martial artist does comes from a capture:** stance, steps, punches, kicks, getting up, victory. Free sets that may be used in a commercial game: ACCAD's Open Motion Project (martial arts takes, CC BY 3.0, credit required) and CMU's database (free, credit asked; falls and get-ups). Check the licence before downloading and keep the takes used, with their credit, in the project.
+- **Carry whole-bone turns, not joint angles,** from the capture to the figure: the turn of each bone in the world relative to a standing frame of the same actor. Lengths stay the character's own, then the feet are planted again by reaching.
+- **What no capture has is being hurt.** Hit reactions are acted: a few channels (hips, pelvis, trunk, head, each hand, steps, jaw, brow) with keys, and springs that give every part its own lag and overshoot. The hand goes to the struck place, named on the body ("cheek_L", "ribs_R"), not to a typed point.
+- **A retimed capture keeps its own rhythm.** Move the contact to the rule's frame by stretching the wind-up and the recovery, never by speeding up the last frames before contact beyond what the capture did by much.
+- **A miss is a move of its own:** the same strike carried on past the target, weight over the front foot, a catch step, arms late. It is what tells the player that he is open, so it must differ in outline from a recovery.
+- Show held poses (crouch, guard) in one sheet before animating from them. **A crouch folds at the hips, not in the back** (pelvis tipped forward 30 degrees, spine bent only 16, hips back over the rear heel, head up), and **a guard hangs from the elbows** (elbows down over the ribs, forearms upright, fists at the brow just in front of the muzzle).
+- Look for references online too: technique breakdowns, fighting game animation write-ups, medical descriptions of what a blow does (a liver shot folds a man a moment after it lands).
+- Agree a time budget and stop at it with what is open written down. No open-ended reviewer loop.
 
 ## How moves are written
 
-- **As controls, not bone angles:** where the hips, feet and wrists are in game metres, how the chest leans and turns, where elbows and knees point. Inverse kinematics solves the limbs. This is what lets the same move play on a body with other proportions.
-- **Every attack twice:** once for the nearest opponent and once for the furthest. The game mixes the two by the real distance. Mixing alone does not land the blow in between: see "Landing a blow exactly" below.
-- **All moves in one clip at 60 frames per second,** with a small text file beside it saying where each move starts, how long it is and whether it loops. The game shows the frame the fight rules are on, so the animation can never drift from the rules.
-- **Hand targets scale with the arm.** A body with shorter arms makes the same gesture nearer its shoulder (multiply by its arm length over the length the moves were written for). Where the hand must be at an exact point, such as a punch at contact, the pose says so and the scaling is off for that key.
+- **As numbers on the skeleton** (turns per bone and frame, hips), in the game's metres, solved for all frames at once with numpy. All 56 moves of the dragon build in half a minute, so a change is seen at once.
+- **Each move once,** aimed at an opponent at the distance the rules give. The game steers the last centimetres (next sections). Two versions per attack (near and far) and mixing them was given up: it doubled the work and still missed in between.
+- **The game shows the frame the rules are on,** so the animation can never drift from the fight.
+- **Hand targets scale with the arm.** A body with shorter arms makes the same gesture nearer its shoulder.
+- **Hips are an offset from rest, not a height,** or a pose copied between moves floats. Print the lowest point of the skin per move: it must be the floor.
 
 ## Contacts
 
-On the contact frame, print where the fist or foot is and where the opponent's target is (face, chin, belly, shin, measured on the model in its stance), for both the near and the far version. Tune until they agree to about 2 cm. Re-measure the targets for every new body: they moved by 1 to 3 cm between two models of the same character.
-
-Make sure the printed point is the part that hits. A report that compares the ankle bone with a shin target shows a gap that is not there on screen, or hides one that is.
+On the contact frame, print where the striking part is and where the struck part of the opponent is, on the skin. Name the striking part by what really lands: big knuckles, instep, **ball or heel of the foot**. A front kick aimed with the instep landed with the toes through the belly.
 
 ## What makes a hit read
 
@@ -118,25 +115,30 @@ Baking a clip (solving every frame, then tail, wings and cloth frame after frame
 
 ## Landing a blow exactly
 
-- **Aim at the struck surface as it is on frame 1 of the reaction,** measured on that reaction, never typed. The game freezes on exactly that pair of frames.
-- **Frame 1 of the reaction decides whether the blow can be drawn at all.** The victim's guard hands must be knocked clear of the blow's path on frame 1, and the struck part must be where a body driven by that blow would be. Design the two frames together, then the rest of both clips.
-- **Measure the surface before aiming a flat striker.** A sole on a chest needs the chest's slope and the foot's turn, or it lands on an edge.
-- **Mixed clips do not land on mixed targets.** Rotations mix along arcs, so half way between the near and the far clip the fist is centimetres off. Solve small changes of the two contact poses so that the striker is on its mark near, far and half way (a joint solve, `aim.py`).
-- **An attack in the air is four clips:** near and far, each from as high as the rules let it hit and from just over the floor. Solve the four jointly at the highest and lowest rows only. What the mix is still off at heights in between (3 to 6 cm on the dragon) goes into a small table (5 by 5, distance by height) of how far to move the whole model; the game applies it. Aim that shift at the designed mark, not at the nearest surface.
-- **In the hold of a strike, pin the striker in the root's space** and give every in-air clip the same rise, or the held limb drifts while the game mixes.
-- **Check the game's reach numbers against what the limb can honestly reach.** A reach the limb cannot make is drawn as a miss that counts as a hit. Change the number (and say so) rather than stretch the leg.
-- **The last frame before the hit counts must be short of where the victim rests,** or the limb is inside him for a frame before he reacts. The approach of a thrust is the contact pose pulled straight back along its line.
+- **Steer in the game, over the last frames.** From about 8 frames before contact the game moves the striking hand or foot towards the struck place on the opponent as he is drawn on that frame, bending the limb (and a little of the trunk) to reach it. Every blow of the dragon then lands within 5 cm at any distance, most within 1 cm, with one version per attack and no tables.
+- **The opponent is posed first, then the attacker,** or he aims at where the other one was a frame ago.
+- **On the contact frame the victim is already hurt:** about 70 % of the turns of his reaction and 50 % of the way of his hips, and half of that when he was in the middle of a move of his own. With 15 cm of the way he still looked on guard for the whole freeze, and two reviewers read every hit as a touch. The fist is steered to where the face is in that pose, so it does not hang in the air.
+- **Decide the angle of the limb at contact, and take the distance from it.** Straight blows and kicks land at 150 to 165 degrees, hooks at 90 to 108. Compute how far forward the blow lands at that angle (a bisection on the skeleton) and write that distance into the rules. Distances chosen first gave folded arms and knees at every contact.
+- **To close the last gap, slide the whole body and let the limb find only the rest.** Reaching with the limb alone folds or overstretches it. In the air the body may also go up and down with the blow; on the ground only a part of it, because the feet stay.
+- **A blow needs room.** Two bodies nearer than about 40 cm cannot show any strike, wherever the fist ends: let the rules refuse it.
+- **A head kick by short legs tips the pelvis back and leans the trunk away,** and goes to the side of the neck. Driving the hips forward to reach the cheek gave a vertical split, chest to chest.
+- **Aim at a place on the skin that moves with the bone,** never at the bone's joint.
+- **Check the rules' distance against what the limb honestly reaches** and change the number, not the leg.
+- **Test it:** a test plays every combo in the real scene and asks how far each blow is drawn from its mark. It caught what pictures did not.
 - **A hand held on the chest is placed from the chest,** and a knuckle target nearer than about 0.33 m to its own shoulder folds the arm into the ribs.
 
-## Blows the rules stop or delay
+## Blows that are blocked, and blows from the air
 
-The game shows the frame the rules are on, and the rules know nothing of guards or of a jumper who is still too high. Give the game numbers for those cases instead of playing the clip through a body:
+- **A blocked blow is steered to the guard** (the forearm it would meet first) by the same code, instead of to the body. Nothing has to be measured per attack and distance.
+- **In a jump attack the limb stays out** while the rules can still count it, and is steered on the frame they do. The rules only let it hit when the opponent is really within the limb's reach.
 
-- **Blocked blows:** per attack, guard (standing, crouching) and distance, measure the first frame on which the striking limb comes within 1 cm of the guard: once against the guard as it is held, once against frame 1 of the block reaction. The game holds the attack on that frame while it is active, then lets it come back. Without this every blocked kick passes through the forearms.
-- **That frame is not a straight line over the distance.** Measured at the nearest and the furthest opponent only and mixed, a jab stopped up to a whole frame early in between (5 to 9 cm short of the guard). Measure it on a grid (9 distances for a blow on the ground, 5 heights by 5 distances for one in the air) and let the game read the table.
-- **Measure nearness only.** A test for "inside" with surface normals gives false alarms beside every open edge, fold and thin double shell, even on a closed body. A limb that enters a body still crosses its surface, so a coarse scan in time and a bisection on the distance find the first touch.
-- **A blow that is out before the rules can count it** (pressed early in a jump) is held one frame short of contact until they can.
-- **After a jump attack lands, freeze its height mix** for as long as the limb is held out. The attacker keeps falling, and a mix that follows him sweeps the limb down through the opponent.
+## Falls and getting up
+
+- **One fall per kind of blow** (straight, hook from each side, uppercut, belly, swept). The head and trunk whip first and the feet leave the floor last; tipping back must be well under way within 6 frames of the freeze or it reads as a jump.
+- **He lands on the shoulder or the side and rolls to his back always the same way,** so that one lying pose and one getting-up clip serve every fall. Limbs fall faster than real gravity after the body lands (about 1.9 times), or they float.
+- **Clamp the feet to the floor in the game,** also in falls: hips let down for a duck or a fall push the ankles under it.
+- **Getting up takes a whole second** with a hand planted behind the hip. At 50 frames and arms in the air it popped.
+- **Wings bent over and lying need poses of their own.** Search the wing controls by script for the pose with the least mesh under the floor, each wing alone.
 
 ## A victim who crouches
 

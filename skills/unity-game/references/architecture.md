@@ -38,20 +38,12 @@ Scale: `globalScale = game height / model height`, fixed once per character and 
 
 ## Playing animations
 
-- All of a character's moves are one clip at 60 frames per second, with a small text file listing each move's name, start, length and whether it loops.
-- The view plays it through a `PlayableGraph` that is updated by hand: it sets the clip's time to the frame the rules are on. Hit stop then freezes the animation for free and the picture can never drift from the rules.
-- Each attack on the ground exists for the nearest and the furthest opponent. The view mixes the two by the real distance while the attack starts up, then holds the mix.
-- An attack in the air exists four times (near and far, from high and from just over the floor), mixed by distance and by height, and the view moves the model by a small measured table so the mix lands exactly. While the rules cannot count the blow yet (too high) the view holds it one frame short; after it lands the height mix is frozen while the limb is out.
-- A blocked blow is held on the frame its limb meets the guard (a measured table per attack, guard and distance), not played through the forearms.
-- **Pace the blow to the rules.** The rules count a hit on the first active frame the opponent is in reach, which is not always the frame the clip's limb arrives on. When the rules will count it later than the clip would arrive (the opponent still too high or too far), the view throws the blow later: it starts slower and still arrives at full speed, with its contact frame on screen on exactly the frame the hit is counted. Played at the clip's own speed the limb waits inside or in front of him.
-- **The frame a hit is counted on is shown unmixed:** the attack's contact frame and frame 1 of the reaction, no fade between moves on that frame. The hit stop freezes exactly this pair, and the pair is what was authored and measured.
-- **A fighter hit in his crouch keeps his own reactions** for as long as the rules say he is crouching; when he lets go during the hit stun the view fades him up. A blow that throws him shows one held picture of the struck crouch during the hit stop, then the fall from the frame the file names as its low start.
-- The reaction comes from the hit event: one clip per blow, one for a hit in the air (drawn on a fixed falling curve from his height, whatever the rules' own fall), a crumple for a light blow that ends the round, whose frozen frame is frame 1 of that blow's normal reaction.
-- The tables travel in the same text file as the moves (extra lines with a keyword first), and the editor script that builds the prefab serializes them onto the view. Lines the old parser does not know must be filtered out of the list of moves.
-- A move that starts again while it is showing (a jump out of a jump, the same blow twice) needs its fade too: watch for the state's frame counter going down.
-- Short fades between moves: about 1.5 frames into a hit reaction, 2 into an attack, 6 into idle and walking.
-- Set `animator.cullingMode = AlwaysAnimate`, or the model stands unposed until it is first drawn.
-- The fighter facing left is mirrored (scale -1 across the screen), not turned, so both keep their chest to the camera. Anything with a side, such as the light direction, must be mirrored with it.
+- **No Animator and no clips: the view poses the skeleton itself.** Moves are exported as plain numbers (turns per bone and frame) that a small reader loads, and on each fight frame the view reads the frame the rules are on. Hit stop then freezes everything for free, and every correction (landing the blow, planting feet, tail, cloth) is ordinary code on the same pose. An earlier version drove clips through a `PlayableGraph` and needed tables for every case the clips did not cover.
+- **Order in a frame:** read the move, hand over from the last one, plant the feet, then the two fighters meet (the victim first, then the attacker is steered onto him), then followers and cloth, then draw between the last two fight frames.
+- **Hand over with what he had, not with a fade.** Keep the difference between the old picture and the new move, with its speed, and let it die out over a few frames. A cross-fade slides the feet and softens blows. A reaction to a blow uses a very short one, everything else about 8 to 12 frames.
+- The fighter facing left is mirrored (scale -1 across the screen), so both keep their chest to the camera. Materials then need both faces drawn, or thin parts (wings) disappear on one side.
+- **Find bones under the skeleton's root, not by name under the whole model:** a mesh called "Head" hid the bone "Head".
+- A move that starts again while it is showing needs its hand-over too: watch for the state's frame counter going down.
 
 ## Shader and skins
 
@@ -85,16 +77,13 @@ Scale: `globalScale = game height / model height`, fixed once per character and 
 
 | File | Shows |
 |---|---|
-| `Assets/Combat/Match.cs`, `Fighter.cs`, `AttackData.cs`, `Combat.asmdef` | Rules without the engine |
+| `Assets/Combat/Match.cs`, `Fighter.cs`, `Move.cs`, `Combat.asmdef` | Rules without the engine |
 | `Assets/Combat/Tests/MatchTests.cs` | Frame data asserted from the design table |
-| `Assets/Game/Fight/FightGame.cs` | Fixed steps, blending between steps, input mode |
+| `Assets/Game/Fight/FightGame.cs` | Fixed steps, drawing between steps, input mode |
 | `Assets/Game/Roster/FighterView.cs`, `CharacterData.cs`, `Roster.cs` | Characters as data |
-| `Assets/Game/Roster/AnimatedFighter.cs` | Frame-exact playback, near and far mix, the four clips of an attack in the air, blows stopped on a guard, reactions chosen from the hit, mirroring |
-| `Assets/Game/Fight/FightEffects.cs`, `FightCamera.cs` | Hit feel: camera shake and sounds |
-| `Assets/Characters/Editor/CharacterImport.cs` | Import rules |
-| `Assets/Characters/Dragon/Editor/DragonSetup.cs` | Prefab, materials and viewer scene built by code; the moves and their tables read from `DragonMoves.txt`; a check of the imported bones against Blender's |
-| `Assets/Game/Editor/FightSetup.cs`, `BuildGame.cs` | Scene wiring, player build |
-| `Assets/Game/Tests/FightSceneTests.cs` | PlayMode test with simulated keys |
-| `Assets/Game/Tests/FightReview.cs` and `Review*.cs`, `docs/architecture.md` | Scripted fights written as strips of frames and contact numbers, for reviewing animation without playing |
-| `Assets/Characters/Shaders/Painted.shader` | The fighters' shader: the painted texture, one soft light, a shine per material |
+| `Assets/Characters/Scripts/RiggedFighter.cs` and the files beside it | A fighter posed by code: reading moves, handing over, planting feet, landing blows, tail and cloth |
+| `Assets/Characters/Editor/DragonSetup.cs`, `CharacterImport.cs` | Prefab and materials built by code, import rules |
+| `Assets/Game/Editor/SceneLook.cs`, `FightSetup.cs`, `BuildGame.cs` | Light and tones, scene wiring, player build |
+| `Assets/Game/Tests/FightSceneTests.cs` | Tests on the real scene: simulated keys, and how far each blow is drawn from its mark |
+| `Assets/Game/Tests/FightReview.cs`, `docs/architecture.md` | Scripted fights saved as strips of pictures with contact numbers |
 | `Assets/Game/UI/Slab.cs`, `UiTools.cs`, `SettingsPanel.cs`, `Assets/Game/Settings/Option.cs` | UI Toolkit patterns |

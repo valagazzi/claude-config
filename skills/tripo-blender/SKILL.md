@@ -26,7 +26,7 @@ Do the steps in order. Read the reference file for a step before starting it: ea
 | 6. Export | FBX, mask, cleaned texture, outline and blink data | `references/export.md` |
 | 7. Review | Pictures, one critic round, fixes, notes | below |
 
-The working example of every step is the dragon in `Desktop/Dev/fighting_rpg/Art/Dragon/` (its `README.md` gives the build order, scripts in `scripts/`, history in `notes.md`). If that folder exists on this machine, copy its scripts for a new character and change the measured numbers; do not start from an empty file. `references/export.md` lists which script does what.
+The working example of every step is the dragon in `Desktop/Dev/fighting_rpg/Art/Dragon/` (its `README.md` gives the build order, scripts in `build/`, the design and the prompts in `notes.md`). If that folder exists on this machine, copy its scripts for a new character and change the measured numbers; do not start from an empty file. `references/export.md` lists which script does what.
 
 ## Rules that hold at every step
 

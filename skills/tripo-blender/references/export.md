@@ -1,6 +1,6 @@
 # Export to the game
 
-Example (red dragon, in the game's repo): `Art/Dragon/scripts/export.py`, run by `to_game.sh`. It changes nothing in the .blend: it writes the model, the moves and the textures into the game's character folder.
+Example (red dragon, in the game's repo): `Art/Dragon/build/export.py`. It changes nothing in the .blend: it writes the model, the moves and the textures into the game's character folder.
 
 ## A character built from pieces
 
@@ -41,16 +41,15 @@ Simplifying the baked curves is off because every frame is keyed on purpose.
 - Search the export log for errors, then compare a few bone angles in the engine with Blender by number when something looks off. Do not judge it from pictures alone.
 - Look at the model in the engine with its real shader: a head close-up, the blink in four stages, the mouth open and shut, and each colour skin.
 
-## Which script does what (red dragon, `Art/Dragon/scripts` in the game's repo)
+## Which script does what (red dragon, `Art/Dragon/build` in the game's repo)
 
 | Script | Purpose |
 |---|---|
-| `assemble.py`, `assembly_check.py` | Join the delivered pieces into one figure, no skeleton; print the proof numbers |
-| `rig.py` with `body_rig`, `hand_rig`, `face_rig`, `tail_rig`, `wing_rig`, `skirt_rig` | Skeleton and weights, one module per part, each with its own check |
-| `figure.py`, `motion.py`, `follow.py`, `poses.py`, `measure.py` | Pose and measure the figure without Blender: controls, inverse kinematics, followers (tail, wings, cloth) |
-| `moves.py`, `aim.py` | Every move as key poses; the joint solve that puts each striker on its mark near, far and half way |
-| `tables.py` | The numbers the game needs to land blows the rules stop or delay |
-| `motion_check.py`, `strip_render.py` | Parts cutting through each other in sight, per move; a sheet of frames of one move |
-| `bake.py`, `export.py`, `export_check.py`, `to_game.sh` | Bake every move onto the rig, write the game's files, compare with the engine |
+| `body.py`, `assemble.py`, `fit.py` | Prepare the body; join the delivered pieces into one figure, no skeleton |
+| `rig.py` | Skeleton and weights |
+| `figure.py`, `mocap.py`, `moves.py` | Pose and measure the figure without Blender; read captures; the toolkit every move is made with |
+| `strikes.py`, `acting.py`, `falls.py`, `movement.py` | The moves: blows, reactions, falls and getting up, everything else |
+| `look.py` | Sheets of poses |
+| `export.py` | Write the model, the moves and the textures of the game |
 
 Write the run order and every measured number in the character's `notes.md`, with the date and the user's decisions. A chat was lost once; the notes are what survives.

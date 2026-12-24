@@ -1,6 +1,6 @@
 # Checking the model and rigging it
 
-Example (red dragon, in the game's repo): `Art/Dragon/scripts/rig.py` and its six modules (`body_rig`, `hand_rig`, `face_rig`, `tail_rig`, `wing_rig`, `skirt_rig`), each with a check script and a hand-over note in `Art/Dragon/handover`. The sections on one whole Tripo model (loose pieces, a curled tail, a rest pose the moves do not expect) come from the first dragon, whose scripts were deleted with it.
+Example (red dragon, in the game's repo): `Art/Dragon/build/rig.py`. The sections on one whole Tripo model (loose pieces, a curled tail, a rest pose the moves do not expect) come from the first dragon, whose scripts were deleted with it.
 
 ## Running Blender
 
